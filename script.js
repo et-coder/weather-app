@@ -18,8 +18,27 @@ const checkWeather = async (city) => {
 
 const updateWeather = async (city) => {
   const weather = await checkWeather(city);
-  document.querySelector(".city").textContent = `${weather.name}`;
-  document.querySelector(".temp").textContent = `${weather.main.temp} °C`;
-  document.querySelector(".humidity").textContent = `${weather.main.humidity}%`;
-  document.querySelector(".wind").textContent = `${weather.wind.speed} km/h`;
+  const weatherInfo = document.querySelector(".weather");
+  weatherInfo.innerHTML = `
+  <img src="images/${weather.weather[0].main.toLowerCase()}.png" class="weather-icon" />
+  <h1 class="temp">${weather.name}</h1>
+  <h2 class="city">${Math.round(weather.main.temp)}°C</h2>
+  <div class="details">
+      <div class="col">
+          <img src="images/humidity.png" />
+          <div>
+              <p class="humidity">${weather.main.humidity}%</p>
+              <p>Humidity</p>
+          </div>
+      </div>
+
+      <div class="col">
+          <img src="images/wind.png" />
+          <div>
+              <p class="wind">${weather.wind.speed} km/h</p>
+              <p>Wind speed</p>
+          </div>
+      </div>
+  </div>
+  `;
 };
